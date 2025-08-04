@@ -51,6 +51,7 @@ from kas.libcmds import Macro, Command
 from kas.libkas import setup_parser_common_args, setup_parser_config_arg
 from kas.kasusererror import CommandExecError
 from kas.attestation import Provenance, Statement
+from os import environ
 
 
 __license__ = 'MIT'

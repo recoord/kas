@@ -119,6 +119,15 @@ class Context:
                                 'LANG': 'en_US.UTF-8',
                                 'LANGUAGE': 'en_US:en'}
                 break
+            elif distro_base in ['nixos']:
+                self.environ = {'LC_ALL': 'en_US.UTF-8',
+                                'LANG': 'en_US.UTF-8',
+                                'LANGUAGE': 'en_US:en',
+                                'PATH': os.environ["PATH"],
+                                'PYTHONPATH': os.environ["PYTHONPATH"],
+                                'NIX_CFLAGS_COMPILE': os.environ["NIX_CFLAGS_COMPILE"],
+                                'NIX_LDFLAGS': os.environ["NIX_LDFLAGS"]}
+                break
         if self.environ == {}:
             logging.warning('kas: No supported distros found in %s. '
                             'No default locales set.', distro_bases)

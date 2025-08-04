@@ -289,7 +289,7 @@ def get_build_environ(build_system):
         raise InitBuildEnvError('Did not find any init-build-env script')
 
     with tempfile.TemporaryDirectory() as temp_dir:
-        script = f"""#!/bin/bash
+        script = f"""#!/usr/bin/env bash
         set -e
         source {init_script} $1 > /dev/null
         env
@@ -300,7 +300,7 @@ def get_build_environ(build_system):
         get_bb_env_file.chmod(0o775)
 
         env = {}
-        env['PATH'] = '/usr/sbin:/usr/bin:/sbin:/bin'
+        env['PATH'] = os.environ['PATH']
 
         (_, output) = run_cmd([str(get_bb_env_file), get_context().build_dir],
                               cwd=init_repo.path, env=env)
@@ -315,7 +315,7 @@ def get_build_environ(build_system):
 
     conf_env = get_context().config.get_environment()
 
-    env_vars = ['SSTATE_DIR', 'SSTATE_MIRRORS', 'DL_DIR', 'TMPDIR']
+    env_vars = ['SSTATE_DIR', 'SSTATE_MIRRORS', 'DL_DIR', 'TMPDIR', 'PYTHONPATH']
     env_vars.extend(conf_env)
 
     env.update(conf_env)
@@ -331,6 +331,8 @@ def get_build_environ(build_system):
     env_vars.extend(['SSH_AUTH_SOCK',
                      'SHELL', 'TERM',
                      'GIT_PROXY_COMMAND', 'NO_PROXY'])
+
+    env_vars.extend(['PYTHONPATH'])
 
     for env_var in env_vars:
         if env_var in os.environ:
