@@ -228,7 +228,9 @@ class SetupHome(Command):
 
     def _setup_netrc(self):
         netrc_file = self._path_from_env('NETRC_FILE')
+        print("netrc trigger")
         if netrc_file:
+            print("netrc copy", self.tmpdirname)
             shutil.copy(netrc_file, self.tmpdirname + "/.netrc")
         if os.environ.get('CI_SERVER_HOST', False) \
                 and os.environ.get('CI_JOB_TOKEN', False):
